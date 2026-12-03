@@ -1,0 +1,40 @@
+/* ===== SCAN PAGE ===== */
+.scan__privacy {
+color: var(--steel);
+font-weight: 600;
+}
+.scan__card {
+padding: var(--sp-3);
+background: #fff;
+border: 1px solid #d9dfe8;
+border-radius: var(--radius);
+box-shadow: var(--shadow);
+}
+.scan__label {
+display: block;
+margin-bottom: 0.5rem;
+color: var(--navy);
+font-weight: 600;
+}
+/* Bada textarea: sirf vertical resize */
+.scan__input {
+width: 100%;
+min-height: 320px;
+padding: 1rem;
+background: var(--bg);
+border: 1.5px solid #c5cedb;
+border-radius: 10px;
+color: var(--text);
+font: inherit;
+line-height: 1.6;
+resize: vertical;
+}
+.scan__input:focus {
+border-color: var(--navy);
+}
+.scan__actions {
+display: flex;
+flex-wrap: wrap;
+gap: var(--sp-2);
+margin-top: var(--sp-2);
+}

@@ -1,0 +1,31 @@
+/* ===== FILTER CHIPS ===== */
+.chips {
+display: flex;
+flex-wrap: wrap;
+gap: 0.5rem;
+margin-bottom: var(--sp-3);
+}
+.chip {
+padding: 0.4rem 1rem;
+background: #fff;
+border: 1.5px solid #c5cedb;
+border-radius: 999px;
+color: var(--navy);
+font: inherit;
+font-weight: 500;
+cursor: pointer;
+transition: background var(--ease), color var(--ease);
+}
+.chip:hover {
+background: rgba(27, 54, 93, 0.08);
+}
+/* Active chip highlighted */
+.chip[aria-pressed="true"] {
+background: var(--navy);
+border-color: var(--navy);
+color: #fff;
+}
+/* Filter se hide hone wale cards */
+.acc[hidden] {
+display: none;
+}

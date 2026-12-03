@@ -1,0 +1,40 @@
+/* ===== ABOUT PAGE ===== */
+.about__block {
+margin-bottom: var(--sp-4);
+max-width: 85%;
+}
+.team {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+gap: var(--sp-2);
+max-width: none;
+}
+.team__card {
+padding: var(--sp-3);
+background: #fff;
+border: 1px solid #d9dfe8;
+border-left: 4px solid var(--navy);
+border-radius: var(--radius);
+}
+.team__card h3 {
+margin-bottom: 0.3rem;
+font-size: 1.15rem;
+}
+.team__card p {
+margin: 0;
+color: var(--steel);
+}
+.team {
+max-width: 1000px;
+}
+/* Legal block: gold left bar = key takeaway marker */
+.about__legal {
+padding: var(--sp-3);
+background: #fff;
+border-left: 4px solid var(--gold);
+border-radius: var(--radius);
+}
+.about__copy {
+text-align: center;
+color: var(--steel);
+}

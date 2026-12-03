@@ -1,0 +1,510 @@
+/* ===== 1. ROOT VARIABLES (saare design tokens yahin) ===== */
+:root {
+/* Primary: Deep Navy - headings, cover accents, key callouts */
+--navy: #1B365D;
+/* Secondary: Steel Blue - subheadings, secondary bars */
+--steel: #344A86;
+/* Accent: Muted Gold - badges aur takeaway markers (kam use karo) */
+--gold: #C2964B;
+/* Neutral: Off-White - page/card background */
+--bg: #F8F9FA;
+/* Neutral: Charcoal - body text */
+--text: #2B2D42;
+/* Risk colours: low / medium / high (badges aur highlights) */
+--risk-low: #2E7D5B;
+--risk-med: #B7791F;
+--risk-high: #B3261E;
+/* Spacing scale */
+--sp-1: 0.5rem;
+--sp-2: 1rem;
+--sp-3: 1.5rem;
+--sp-4: 3rem;
+/* Radius, shadow, transition */
+--radius: 12px;
+--shadow: 0 6px 20px rgba(27, 54, 93, 0.12);
+--ease: 0.25s ease;
+/* Fonts: serif headings (legal feel), clean sans body */
+--font-head: Charter, "Iowan Old Style", Georgia, serif;
+--font-body: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+}
+
+/* ===== 2. RESET + BASE ===== */
+*,
+*::before,
+*::after {
+box-sizing: border-box;
+}
+html {
+scroll-behavior: smooth;
+/* sticky navbar ke neeche anchor chhupe nahi */
+scroll-padding-top: 84px;
+}
+body {
+margin: 0;
+background: var(--bg);
+color: var(--text);
+font-family: var(--font-body);
+line-height: 1.65;
+}
+h1,
+h2,
+h3 {
+font-family: var(--font-head);
+color: var(--navy);
+line-height: 1.2;
+margin: 0 0 0.5em;
+}
+p {
+margin: 0 0 1em;
+}
+a {
+color: var(--steel);
+}
+img {
+max-width: 100%;
+display: block;
+}
+/* Keyboard focus hamesha visible */
+:focus-visible {
+outline: 3px solid var(--gold);
+outline-offset: 2px;
+}
+.container {
+width: min(1260px, 92%);
+margin-inline: auto;
+}
+main {
+min-height: 60vh;
+
+}
+
+/* ===== 3. ICONS (Feather sprite: 16x16, stroke 1.5) ===== */
+.icon {
+width: 16px;
+height: 16px;
+flex: none;
+fill: none;
+stroke: currentColor;
+stroke-width: 1.5;
+stroke-linecap: round;
+stroke-linejoin: round;
+}
+
+/* ===== 4. BUTTONS ===== */
+.btn {
+display: inline-flex;
+align-items: center;
+gap: 0.5rem;
+padding: 0.75rem 1.3rem;
+border: 1.5px solid var(--navy);
+border-radius: 10px;
+font: inherit;
+font-weight: 600;
+text-decoration: none;
+cursor: pointer;
+transition: background var(--ease), color var(--ease), transform var(--ease);
+}
+.btn--primary {
+background: var(--navy);
+color: #fff;
+}
+.btn--primary:hover {
+background: var(--steel);
+border-color: var(--steel);
+}
+.btn--ghost {
+background: transparent;
+color: var(--navy);
+}
+.btn--ghost:hover {
+background: rgba(27, 54, 93, 0.08);
+}
+
+/* ===== 5. BADGES (risk colours) ===== */
+.badge {
+display: inline-block;
+padding: 0.15rem 0.65rem;
+border-radius: 999px;
+color: #fff;
+font-size: 0.78rem;
+font-weight: 600;
+white-space: nowrap;
+}
+.badge--low {
+background: var(--risk-low);
+}
+.badge--medium {
+background: var(--risk-med);
+}
+.badge--high {
+background: var(--risk-high);
+}
+
+/* ===== 6. PAGE HEAD (inner pages ka title block) ===== */
+.page-head {
+padding: var(--sp-4) 0 var(--sp-2);
+}
+.page-head h1 {
+font-size: clamp(1.9rem, 5vw, 2.8rem);
+}
+.page-head p {
+max-width: 60ch;
+font-size: 1.1rem;
+}
+
+/* ===== 7. ACCORDION (Home FAQ + Clauses dono use karte hain) ===== */
+.acc {
+background: #fff;
+border: 1px solid #d9dfe8;
+border-radius: var(--radius);
+margin-bottom: 0.75rem;
+}
+.acc__title {
+margin: 0;
+font-family: var(--font-body);
+font-size: 1rem;
+}
+.acc__btn {
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 0.75rem;
+width: 100%;
+padding: 1rem 1.1rem;
+background: none;
+border: 0;
+font: inherit;
+font-weight: 600;
+color: var(--navy);
+text-align: left;
+cursor: pointer;
+}
+.acc__meta {
+display: flex;
+align-items: center;
+gap: 0.6rem;
+margin-left: auto;
+font-weight: 400;
+font-size: 0.85rem;
+color: var(--steel);
+}
+.acc__btn .icon {
+transition: transform var(--ease);
+}
+.acc--open .acc__btn .icon {
+transform: rotate(180deg);
+}
+/* grid-template-rows 0fr -> 1fr se smooth height animation */
+.acc__panel {
+display: grid;
+grid-template-rows: 0fr;
+visibility: hidden;
+transition: grid-template-rows 0.3s ease, visibility 0.3s;
+}
+.acc--open .acc__panel {
+grid-template-rows: 1fr;
+visibility: visible;
+}
+.acc__inner {
+overflow: hidden;
+min-height: 0;
+}
+.acc__body {
+padding: 0 1.1rem 1.1rem;
+}
+.acc__body h4 {
+margin: 0.8rem 0 0.2rem;
+color: var(--steel);
+}
+.acc__body p {
+margin: 0;
+}
+
+/* ===== 8. NAVBAR (glass effect) ===== */
+.site-header {
+position: sticky;
+top: 0;
+z-index: 50;
+background-color: #25375A;
+border-bottom: 1px solid rgba(248, 249, 250, 0.18);
+}
+.site-header .container {
+width: 100%;
+max-width: none;
+margin-inline: 0;
+padding-inline: clamp(16px, 4vw, 72px);
+}
+.nav {
+display: grid;
+grid-template-columns: 1fr auto 1fr;
+align-items: center;
+height: 72px;
+}
+/* Logo: fixed box + overflow hidden + bada image = crop sirf CSS se */
+.logo {
+position: relative;
+display: block;
+width: 190px;
+height: 56px;
+overflow: hidden;
+}
+.logo img {
+position: absolute;
+left: 50%;
+top: 50%;
+width: 232px;
+max-width: none;
+transform: translate(-50%, -50%);
+}
+.nav__links {
+display: flex;
+gap: 0.25rem;
+}
+.nav__link {
+position: relative;
+display: inline-block;
+padding: 0.45rem 0.9rem;
+border-radius: 8px;
+color: #F8F9FA;
+font-weight: 500;
+text-decoration: none;
+transform: perspective(500px) translateY(0) rotateX(0);
+transition: transform var(--ease), color var(--ease), background var(--ease), box-shadow var(--ease);
+}
+.nav__link::after {
+position: absolute;
+right: 0.9rem;
+bottom: 0.2rem;
+left: 0.9rem;
+height: 2px;
+border-radius: 2px;
+background: var(--gold);
+content: "";
+transform: scaleX(0);
+transform-origin: center;
+transition: transform var(--ease);
+}
+.nav__link:hover {
+transform: perspective(500px) translateY(-3px) rotateX(8deg);
+color: var(--gold);
+background: rgba(248, 249, 250, 0.08);
+box-shadow: 0 6px 12px rgba(10, 20, 40, 0.22);
+}
+.nav__link:hover::after {
+transform: scaleX(1);
+}
+/* Active page: hamesha highlighted (aria-current JS se lagta hai) */
+.nav__link[aria-current="page"] {
+color: var(--gold);
+font-weight: 700;
+background: rgba(248, 249, 250, 0.1);
+box-shadow: 0 4px 10px rgba(10, 20, 40, 0.18);
+transform: perspective(500px) translateY(-2px) rotateX(4deg);
+}
+.nav__link[aria-current="page"]::after {
+transform: scaleX(1);
+animation: nav-underline 1.8s ease-in-out infinite alternate;
+}
+@keyframes nav-underline {
+from { transform: scaleX(0.72); }
+to { transform: scaleX(1); }
+}
+.nav__actions {
+display: flex;
+align-items: center;
+justify-content: flex-end;
+gap: 0.5rem;
+}
+/* EN/HI toggle: abhi sirf visual placeholder */
+.lang {
+display: inline-flex;
+border: 1.5px solid #F8F9FA;
+border-radius: 8px;
+overflow: hidden;
+}
+.lang__opt {
+padding: 0.25rem 0.6rem;
+border: 0;
+background: transparent;
+color: #F8F9FA;
+font: inherit;
+font-size: 0.8rem;
+font-weight: 600;
+cursor: pointer;
+}
+.lang__opt--on {
+background: #F8F9FA;
+color: #25375A;
+}
+.nav__burger {
+display: none;
+padding: 0.45rem;
+background: none;
+border: 1.5px solid #F8F9FA;
+border-radius: 8px;
+color: #F8F9FA;
+cursor: pointer;
+}
+
+/* ===== 9. MOBILE SIDEBAR ===== */
+.overlay {
+position: fixed;
+inset: 0;
+z-index: 60;
+background: rgba(10, 20, 40, 0.5);
+opacity: 0;
+visibility: hidden;
+transition: opacity 0.3s, visibility 0.3s;
+}
+.overlay--open {
+opacity: 1;
+visibility: visible;
+}
+.sidebar {
+position: fixed;
+top: 0;
+right: 0;
+bottom: 0;
+z-index: 70;
+width: min(280px, 80vw);
+padding: 1.2rem;
+background: #25375A;
+transform: translateX(100%);
+visibility: hidden;
+transition: transform 0.3s ease, visibility 0.3s;
+}
+.sidebar--open {
+transform: translateX(0);
+visibility: visible;
+}
+.sidebar__close {
+display: block;
+margin-left: auto;
+padding: 0.4rem;
+background: none;
+border: 0;
+color: #F8F9FA;
+cursor: pointer;
+}
+.sidebar .nav__links {
+flex-direction: column;
+margin-top: 1rem;
+}
+.sidebar .nav__link {
+font-size: 1.1rem;
+}
+
+@media (max-width: 820px) {
+.nav {
+grid-template-columns: 1fr auto;
+}
+.nav > .nav__links {
+display: none;
+}
+.nav__burger {
+display: inline-flex;
+}
+}
+@media (max-width: 480px) {
+.logo {
+width: 150px;
+height: 46px;
+}
+.logo img {
+width: 186px;
+}
+}
+
+/* ===== 10. FOOTER ===== */
+.site-footer {
+margin-top: var(--sp-4);
+padding: var(--sp-4) 0 var(--sp-2);
+background: var(--navy);
+color: #dfe6f1;
+}
+.footer__grid {
+display: grid;
+grid-template-columns: 1.3fr 1fr 1fr;
+gap: var(--sp-3);
+}
+.footer__brand {
+margin: 0;
+font-family: var(--font-head);
+font-size: 1.6rem;
+color: #fff;
+}
+.footer__title {
+margin: 0 0 0.6rem;
+font-family: var(--font-body);
+font-size: 1rem;
+color: var(--gold);
+}
+.footer__list {
+display: grid;
+gap: 0.4rem;
+margin: 0;
+padding: 0;
+list-style: none;
+}
+.footer__list a {
+display: inline-flex;
+align-items: center;
+gap: 0.45rem;
+color: #dfe6f1;
+text-decoration: none;
+}
+.footer__list a:hover {
+color: var(--gold);
+text-decoration: underline;
+}
+.footer__bottom {
+display: flex;
+flex-wrap: wrap;
+align-items: center;
+justify-content: space-between;
+gap: 1rem;
+margin-top: var(--sp-3);
+padding-top: var(--sp-2);
+border-top: 1px solid rgba(255, 255, 255, 0.2);
+font-size: 0.9rem;
+}
+.footer__bottom p {
+margin: 0;
+}
+.footer__right {
+display: flex;
+align-items: center;
+gap: 1rem;
+}
+.footer__top {
+display: inline-flex;
+align-items: center;
+gap: 0.4rem;
+padding: 0.4rem 0.8rem;
+background: transparent;
+border: 1.5px solid #dfe6f1;
+border-radius: 8px;
+color: #dfe6f1;
+font: inherit;
+cursor: pointer;
+}
+.footer__top:hover {
+background: rgba(255, 255, 255, 0.12);
+}
+@media (max-width: 700px) {
+/* Mobile par columns stack, content same */
+.footer__grid {
+grid-template-columns: 1fr;
+}
+}
+
+/* ===== 11. REDUCED MOTION ===== */
+@media (prefers-reduced-motion: reduce) {
+*,
+*::before,
+*::after {
+transition-duration: 0.01ms !important;
+animation: none !important;
+scroll-behavior: auto !important;
+}
+}

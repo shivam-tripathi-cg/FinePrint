@@ -1,0 +1,221 @@
+/* ===== HERO LAYOUT ===== */
+/* Desktop: 2 columns. Mobile: 1 column (text pehle, paper neeche) */
+.hero {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: var(--sp-4);
+align-items: center;
+padding: var(--sp-4) 0;
+}
+/* Hero text: same style har screen par, sirf size clamp() se scale */
+.hero__title {
+font-size: clamp(2rem, 5.2vw, 3.6rem);
+font-weight: 700;
+letter-spacing: -0.01em;
+}
+.hero__tagline {
+font-size: clamp(1.05rem, 2vw, 1.3rem);
+font-weight: 600;
+color: var(--steel);
+}
+.hero__sub {
+max-width: 52ch;
+}
+.hero__actions {
+display: flex;
+flex-wrap: wrap;
+gap: var(--sp-2);
+}
+@media (max-width: 860px) {
+.hero {
+grid-template-columns: 1fr;
+}
+}
+
+/* ===== DESK + PAPER ===== */
+/* Desk: paper ke peeche halka surface, taaki dashboard widget na lage */
+.desk {
+display: flex;
+justify-content: center;
+padding: 7% 6%;
+background: linear-gradient(135deg, #dfe5ee, #c9d3e2);
+border-radius: 20px;
+}
+/* Paper: font-size viewport ke saath scale hota hai, andar sab em me hai */
+.paper {
+position: relative;
+width: 100%;
+max-width: 520px;
+padding: 2.2em 2.4em;
+background-color: #fbf6e6;
+/* Paper texture: halki horizontal fibres + upar se roshni */
+background-image: repeating-linear-gradient(0deg, rgba(120, 90, 40, 0.04) 0 1px, transparent 1px 3px), radial-gradient(circle at 30% 15%, rgba(255, 255, 255, 0.6), transparent 60%);
+border: 1px solid rgba(0, 0, 0, 0.15);
+box-shadow: 0 18px 40px rgba(20, 30, 50, 0.3), 0 2px 4px rgba(0, 0, 0, 0.15);
+color: #2a2620;
+font-family: Georgia, "Times New Roman", serif;
+font-size: clamp(0.62rem, 0.5rem + 1.1vw, 0.9rem);
+line-height: 1.55;
+text-align: justify;
+transform: rotate(-1.2deg);
+/* Bahut halka float/tilt */
+animation: paper-float 8s ease-in-out infinite;
+}
+/* Thin inner border = printed document ka frame */
+.paper::before {
+content: "";
+position: absolute;
+inset: 0.9em;
+border: 1px solid rgba(60, 50, 30, 0.35);
+pointer-events: none;
+}
+.paper__title {
+margin: 0 0 0.6em;
+font-family: Georgia, serif;
+font-size: 1.5em;
+letter-spacing: 0.12em;
+text-align: center;
+text-transform: uppercase;
+}
+.paper__meta {
+display: flex;
+justify-content: space-between;
+gap: 1em;
+margin-bottom: 0.8em;
+font-size: 0.85em;
+font-style: italic;
+}
+.paper__h {
+margin: 0.8em 0 0.2em;
+font-family: Georgia, serif;
+font-size: 1em;
+font-variant: small-caps;
+letter-spacing: 0.05em;
+}
+.paper p {
+margin: 0 0 0.6em;
+}
+.paper__clauses {
+margin: 0;
+padding-left: 1.5em;
+}
+.paper__clauses li {
+margin-bottom: 0.55em;
+}
+.paper__sign {
+display: flex;
+justify-content: space-between;
+gap: 2em;
+margin-top: 2.2em;
+text-align: center;
+font-size: 0.85em;
+}
+.paper__sign div {
+flex: 1;
+}
+/* Signature line */
+.paper__line {
+display: block;
+height: 1.4em;
+margin-bottom: 0.2em;
+border-bottom: 1px solid #2a2620;
+}
+.paper__foot {
+margin: 1.2em 0 0;
+text-align: center;
+font-size: 0.8em;
+}
+
+/* ===== RED MARKER CIRCLES ===== */
+/* .flag = manipulative phrase; svg ring absolute hoti hai uske upar */
+.flag {
+position: relative;
+display: inline-block;
+white-space: nowrap;
+}
+.flag__ring {
+position: absolute;
+left: -0.5em;
+top: -0.45em;
+width: calc(100% + 1em);
+height: calc(100% + 0.9em);
+overflow: visible;
+fill: none;
+stroke: #d11f1f;
+stroke-width: 2;
+stroke-linecap: round;
+pointer-events: none;
+}
+/* pathLength=1 hai, isliye dasharray 1 = poori line. offset 1 -> 0 = draw hota hai */
+.flag__ring path {
+stroke-dasharray: 1;
+stroke-dashoffset: 1;
+animation: ring-draw 10s ease-in-out infinite;
+/* --i se circles ek ke baad ek draw hote hain */
+animation-delay: calc(var(--i) * 0.9s);
+}
+@keyframes ring-draw {
+0%, 4% {
+stroke-dashoffset: 1;
+}
+16%, 85% {
+stroke-dashoffset: 0;
+}
+95%, 100% {
+stroke-dashoffset: 1;
+}
+}
+@keyframes paper-float {
+0%, 100% {
+transform: rotate(-1.2deg) translateY(0);
+}
+50% {
+transform: rotate(-0.6deg) translateY(-6px);
+}
+}
+@media (prefers-reduced-motion: reduce) {
+/* Reduced motion: circles seedhe poore dikhen, float band */
+.flag__ring path {
+stroke-dashoffset: 0;
+}
+}
+
+/* ===== HOW IT WORKS ===== */
+.how {
+padding: var(--sp-4) 0 0;
+}
+.steps {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: var(--sp-3);
+margin: var(--sp-3) 0 var(--sp-4);
+padding: 0;
+list-style: none;
+}
+.steps__item {
+padding: var(--sp-3);
+background: #fff;
+border: 1px solid #d9dfe8;
+border-radius: var(--radius);
+box-shadow: var(--shadow);
+}
+/* Gold sirf step number marker par (sequence hai, isliye numbering sahi hai) */
+.steps__num {
+display: inline-grid;
+place-items: center;
+width: 2rem;
+height: 2rem;
+margin-bottom: 0.6rem;
+background: var(--gold);
+border-radius: 50%;
+color: #fff;
+font-weight: 700;
+}
+.how__faq {
+margin-top: var(--sp-2);
+}
+@media (max-width: 760px) {
+.steps {
+grid-template-columns: 1fr;
+}
+}

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Before-You-Sign Inspection Checklist | FinePrint</title>
+<link rel="stylesheet" href="../global/global.css">
+<link rel="stylesheet" href="checklist.css">
+</head>
+<body data-page="checklist">
+<header id="site-header"></header>
+<main class="container">
+<section class="page-head">
+<h1>Before-You-Sign Inspection Checklist</h1>
+<p>An interactive checklist that saves your progress in your browser, helping you check everything during a property visit.</p>
+</section>
+<!-- Progress bar -->
+<div class="progress">
+<p class="progress__text" id="progress-text" aria-live="polite"></p>
+<div class="progress__track" role="progressbar" aria-label="Checklist progress" aria-valuemin="0" aria-valuemax="100" id="progress-bar"><div class="progress__fill" id="progress-fill"></div></div>
+</div>
+<!-- Sections (JS se bante hain) -->
+<div id="checklist"></div>
+<!-- Action buttons -->
+<div class="actions">
+<button class="btn btn--ghost" id="reset-btn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-reset"/></svg>Reset Checklist</button>
+<button class="btn btn--primary" id="print-btn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-printer"/></svg>Print/Download Checklist</button>
+</div>
+</main>
+<footer id="site-footer"></footer>
+<script src="../global/components.js"></script>
+<script src="checklist.js"></script>
+</body>
+</html>
